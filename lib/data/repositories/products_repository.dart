@@ -1,51 +1,51 @@
-import 'package:e_commerce_bloc_test/data/data_models/product.dart';
+import 'package:e_commerce_bloc_test/data/data_models/produce_model.dart';
 
-const List<Product> mockProducts = [
-  Product(
+const List<ProductModel> mockProducts = [
+  ProductModel(
     id: 1,
     name: 'iPhone 15 Pro',
     price: 999,
-    image:
+    imageUrl:
         'https://images.unsplash.com/photo-1598327105666-5b89351aff97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydHBob25lJTIwZWxlY3Ryb25pY3N8ZW58MXx8fHwxNzU2OTQ3MzY4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
     description: 'The latest iPhone with A17 Pro chip, titanium design, and advanced camera system.',
   ),
-  Product(
+  ProductModel(
     id: 2,
     name: 'MacBook Pro 16"',
     price: 2499,
-    image:
+    imageUrl:
         'https://images.unsplash.com/photo-1511385348-a52b4a160dc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsYXB0b3AlMjBjb21wdXRlcnxlbnwxfHx8fDE3NTY5NTMyNTl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
     description: 'Powerful laptop with M3 Pro chip, stunning Liquid Retina XDR display, and all-day battery life.',
   ),
-  Product(
+  ProductModel(
     id: 3,
     name: 'AirPods Pro',
     price: 249,
-    image:
+    imageUrl:
         'https://images.unsplash.com/photo-1752055833666-bfca5443136b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoZWFkcGhvbmVzJTIwYXVkaW98ZW58MXx8fHwxNzU2OTg4NzM3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
     description: 'Premium wireless earbuds with active noise cancellation and spatial audio.',
   ),
-  Product(
+  ProductModel(
     id: 4,
     name: 'iPad Air',
     price: 599,
-    image:
+    imageUrl:
         'https://images.unsplash.com/photo-1621009063622-4467e453c3c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0YWJsZXQlMjBkZXZpY2V8ZW58MXx8fHwxNzU2OTQxOTI4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
     description: 'Versatile tablet with M2 chip, perfect for creativity and productivity on the go.',
   ),
-  Product(
+  ProductModel(
     id: 5,
     name: 'Apple Watch Series 9',
     price: 399,
-    image:
+    imageUrl:
         'https://images.unsplash.com/photo-1716234479503-c460b87bdf98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbWFydHdhdGNoJTIwd2VhcmFibGV8ZW58MXx8fHwxNzU2OTkxNTE5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
     description: 'Advanced smartwatch with health monitoring, fitness tracking, and seamless connectivity.',
   ),
-  Product(
+  ProductModel(
     id: 6,
     name: 'Canon EOS R6',
     price: 1999,
-    image:
+    imageUrl:
         'https://images.unsplash.com/photo-1663639466989-3cd40f807ff6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYW1lcmElMjBwaG90b2dyYXBoeXxlbnwxfHx8fDE3NTY5OTAxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
     description: 'Professional mirrorless camera with exceptional image quality and advanced autofocus.',
   ),
