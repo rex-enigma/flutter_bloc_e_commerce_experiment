@@ -114,6 +114,7 @@ class ProductDetailScreen extends StatelessWidget {
                 if (state is QuantitySuccess) {
                   quantity = state.quantity;
                   onPressed = () {
+                    context.read<QuantityBloc>().add(QuantityReset());
                     context.read<CartBloc>().add(AddProductToCart(productId: productId, quantity: quantity));
                   };
                 }

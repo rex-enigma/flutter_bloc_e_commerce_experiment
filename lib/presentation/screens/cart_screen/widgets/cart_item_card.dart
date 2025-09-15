@@ -110,7 +110,9 @@ class CartItemCard extends StatelessWidget {
                             // We are sure because CartItemCard will only be displayed when state is CartSuccess.
                             final CartItemModel cartItem = (context.read<CartBloc>().state as CartSuccess).cartItems
                                 .firstWhere((cartItem) => cartItem.id == cartItemId);
-                            context.read<CartBloc>().add(AddProductToCart(productId: cartItem.product.id, quantity: 1));
+                            context.read<CartBloc>().add(
+                              AddProductToCart(productId: cartItem.productModel.id, quantity: 1),
+                            );
                           },
                           icon: const Icon(Icons.add),
                         ),

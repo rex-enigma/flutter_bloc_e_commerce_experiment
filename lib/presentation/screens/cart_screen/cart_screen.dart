@@ -32,9 +32,9 @@ class CartScreen extends StatelessWidget {
                     final CartItemModel cartItem = state.cartItems.elementAt(index);
                     return CartItemCard(
                       cartItemId: cartItem.id,
-                      imageUrl: cartItem.product.imageUrl,
-                      name: cartItem.product.name,
-                      price: cartItem.product.price,
+                      imageUrl: cartItem.productModel.imageUrl,
+                      name: cartItem.productModel.name,
+                      price: cartItem.productModel.price,
                       quantity: cartItem.quantity,
                     );
                   },
