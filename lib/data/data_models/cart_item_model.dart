@@ -19,10 +19,10 @@ class CartItemModel {
   @override
   int get hashCode => Object.hash(id, productModel, quantity);
 
-  CartItemModel copyWith({int? id, ProductModel? product, int? quantity}) {
+  CartItemModel copyWith({int? id, ProductModel? productModel, int? quantity}) {
     return CartItemModel(
       id: id ?? this.id,
-      productModel: product ?? this.productModel,
+      productModel: productModel ?? this.productModel,
       quantity: quantity ?? this.quantity,
     );
   }

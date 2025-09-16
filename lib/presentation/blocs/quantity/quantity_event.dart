@@ -2,7 +2,7 @@ part of 'quantity_bloc.dart';
 
 sealed class QuantityEvent {}
 
-final class QuantityStated extends QuantityEvent {}
+final class QuantityStarted extends QuantityEvent {}
 
 final class QuantityIncrementPressed extends QuantityEvent {}
 

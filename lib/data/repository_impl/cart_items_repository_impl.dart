@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:e_commerce_bloc_test/data/data_models/cart_item_model.dart';
 import 'package:e_commerce_bloc_test/data/data_models/produce_model.dart';
-import 'package:e_commerce_bloc_test/data/repositories/products_repository_impl.dart';
+import 'package:e_commerce_bloc_test/data/repository_impl/products_repository_impl.dart';
 import 'package:e_commerce_bloc_test/domain/repository_interfaces/cart_items_repository_interface.dart';
 import 'package:e_commerce_bloc_test/domain/repository_interfaces/products_repository_interface.dart';
 import 'package:e_commerce_bloc_test/service_locator.dart';
@@ -37,14 +37,14 @@ class CartItemsRepositoryImpl implements CartItemsRepositoryInterface {
     }
   }
 
-  /// will throw an Exception if a cartItem of the given id doesn't exist.
+  /// will throw an Exception if a cartItem of the given product id doesn't exist.
   @override
-  Future<int> removeCartItem(int cartItemId) async {
+  Future<int> removeCartItem(int productId) async {
     try {
-      _mockCartItems.removeAt(cartItemId);
-      return cartItemId;
+      _mockCartItems.removeWhere((cartItem) => cartItem.productModel.id == productId);
+      return productId;
     } catch (e) {
-      throw Exception("Failed to remove cart item — no cart item exists with id=$cartItemId");
+      throw Exception("Failed to remove cart item — no cart item exists with product id=$productId");
     }
   }
 

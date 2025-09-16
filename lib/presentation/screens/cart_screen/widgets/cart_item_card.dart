@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CartItemCard extends StatelessWidget {
-  final int cartItemId;
+  final int productId;
   final String imageUrl;
   final String name;
   final double price;
@@ -12,7 +12,7 @@ class CartItemCard extends StatelessWidget {
 
   const CartItemCard({
     super.key,
-    required this.cartItemId,
+    required this.productId,
     required this.imageUrl,
     required this.name,
     required this.price,
@@ -54,7 +54,7 @@ class CartItemCard extends StatelessWidget {
                           // we are casting state as CartSuccess to access cartItems because we sure that the state is CartSuccess instance.
                           // We are sure because CartItemCard will only be displayed when state is CartSuccess.
                           final CartItemModel cartItem = (state as CartSuccess).cartItems.firstWhere(
-                            (cartItem) => cartItem.id == cartItemId,
+                            (cartItem) => cartItem.productModel.id == productId,
                           );
                           return cartItem.quantity > 1;
                         },
@@ -70,9 +70,7 @@ class CartItemCard extends StatelessWidget {
                             child: IconButton(
                               onPressed: isQuantityGreaterThanOne
                                   ? () {
-                                      context.read<CartBloc>().add(
-                                        DecrementCartProductQuantity(cartItemId: cartItemId),
-                                      );
+                                      context.read<CartBloc>().add(DecrementCartProductQuantity(productId: productId));
                                     }
                                   : null,
                               icon: const Icon(Icons.remove),
@@ -89,7 +87,7 @@ class CartItemCard extends StatelessWidget {
                         child: BlocBuilder<CartBloc, CartState>(
                           builder: (context, state) {
                             final CartItemModel cartItem = (state as CartSuccess).cartItems.firstWhere(
-                              (cartItem) => cartItem.id == cartItemId,
+                              (cartItem) => cartItem.productModel.id == productId,
                             );
                             return Text(
                               "${cartItem.quantity}",
@@ -109,7 +107,7 @@ class CartItemCard extends StatelessWidget {
                             // we are casting state as CartSuccess to access cartItems because we sure that the state is CartSuccess instance.
                             // We are sure because CartItemCard will only be displayed when state is CartSuccess.
                             final CartItemModel cartItem = (context.read<CartBloc>().state as CartSuccess).cartItems
-                                .firstWhere((cartItem) => cartItem.id == cartItemId);
+                                .firstWhere((cartItem) => cartItem.productModel.id == productId);
                             context.read<CartBloc>().add(
                               AddProductToCart(productId: cartItem.productModel.id, quantity: 1),
                             );
@@ -120,7 +118,7 @@ class CartItemCard extends StatelessWidget {
                       const Spacer(),
                       IconButton(
                         onPressed: () {
-                          context.read<CartBloc>().add(RemoveProductFromCart(cartItemId: cartItemId));
+                          context.read<CartBloc>().add(RemoveProductFromCart(productId: productId));
                         },
                         icon: const Icon(Icons.delete, color: Colors.red),
                       ),

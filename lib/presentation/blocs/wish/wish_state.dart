@@ -21,11 +21,8 @@ final class WishSuccess extends WishState {
   }
 
   bool _listEquals(List<ProductModel> a, List<ProductModel> b) {
-    if (a.length != b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
+    const listEq = ListEquality();
+    return listEq.equals(a, b);
   }
 
   WishSuccess copyWith({List<ProductModel>? wishProducts}) {

@@ -14,12 +14,7 @@ final class ProductsSearchPatternChanged extends ProductsEvent {
   ProductsSearchPatternChanged({required this.searchPattern});
 }
 
-// final class ProductWishToggled extends ProductsEvent{
-//   final int productId;
-//   ProductWishToggled({required this.productId});
-// }
-
-// triggered when data changes from the 'db'(when a product's wish property changes in 'db'). This is diff from UI trigger.
+// triggered when product data changes in the 'db'(specifically, when a product's wish property changes in 'db'). This is diff from UI trigger.
 // its private to make sure its only dispatched within ProductsBloc.
 // product-wish-updated, meaning the product's wish property updated.
 final class _ProductWishUpdated extends ProductsEvent {

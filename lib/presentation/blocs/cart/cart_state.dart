@@ -22,11 +22,8 @@ final class CartSuccess extends CartState {
   int get hashCode => Object.hashAll(cartItems);
 
   bool _listEquals(List<CartItemModel> a, List<CartItemModel> b) {
-    if (a.length != b.length) return false;
-    for (int i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return true;
+    const listEq = ListEquality();
+    return listEq.equals(a, b);
   }
 
   CartSuccess copyWith({List<CartItemModel>? cartItems}) {
@@ -35,7 +32,7 @@ final class CartSuccess extends CartState {
 
   @override
   String toString() {
-    return "CartSuccess: ( $cartItems )";
+    return "CartSuccess: ( cartItems:$cartItems )";
   }
 }
 

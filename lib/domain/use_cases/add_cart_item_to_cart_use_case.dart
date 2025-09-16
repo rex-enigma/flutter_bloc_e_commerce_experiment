@@ -1,5 +1,5 @@
 import 'package:e_commerce_bloc_test/data/data_models/cart_item_model.dart';
-import 'package:e_commerce_bloc_test/data/repositories/cart_items_repository_impl.dart';
+import 'package:e_commerce_bloc_test/data/repository_impl/cart_items_repository_impl.dart';
 import 'package:e_commerce_bloc_test/domain/repository_interfaces/cart_items_repository_interface.dart';
 import 'package:e_commerce_bloc_test/domain/use_cases/use_case.dart';
 import 'package:e_commerce_bloc_test/service_locator.dart';

@@ -13,17 +13,17 @@ class WishIcon extends StatelessWidget {
     // you can also use Builder widget with context.select..
     return BlocBuilder<WishBloc, WishState>(
       builder: (context, state) {
-        bool isInWishProduct = false;
+        bool isInWishList = false;
         if (state is WishSuccess) {
-          isInWishProduct =
+          isInWishList =
               (state.wishProducts.firstWhereOrNull((product) => product.id == productId)?.isWishItem) ?? false;
         }
         return IconButton(
-          icon: isInWishProduct
+          icon: isInWishList
               ? const Icon(Icons.favorite, color: Colors.red)
               : const Icon(Icons.favorite_border_outlined, color: Colors.blueGrey),
           onPressed: () {
-            context.read<WishBloc>().add(WishToggled(productId: productId, isWish: !isInWishProduct));
+            context.read<WishBloc>().add(WishToggled(productId: productId, isWish: !isInWishList));
           },
         );
       },

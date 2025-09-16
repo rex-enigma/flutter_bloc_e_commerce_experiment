@@ -20,29 +20,53 @@ class CartScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Divider(),
-          BlocBuilder<CartBloc, CartState>(
-            builder: (context, state) {
-              return switch (state) {
-                CartInitial() => EmptyCartView(),
-                CartLoadInProgress() => CircularProgressIndicator(),
-                CartSuccess(cartItems: var cartItems) when cartItems.isEmpty => EmptyCartView(),
-                CartSuccess(cartItems: var cartItems) when cartItems.isNotEmpty => ListView.builder(
-                  itemCount: state.cartItems.length,
-                  itemBuilder: (context, index) {
-                    final CartItemModel cartItem = state.cartItems.elementAt(index);
-                    return CartItemCard(
-                      cartItemId: cartItem.id,
-                      imageUrl: cartItem.productModel.imageUrl,
-                      name: cartItem.productModel.name,
-                      price: cartItem.productModel.price,
-                      quantity: cartItem.quantity,
-                    );
+          Expanded(
+            child: BlocBuilder<CartBloc, CartState>(
+              builder: (context, state) {
+                return switch (state) {
+                  CartInitial() => EmptyCartView(),
+                  CartLoadInProgress() => CircularProgressIndicator(),
+                  CartSuccess(cartItems: var cartItems) when cartItems.isEmpty => EmptyCartView(),
+                  CartSuccess(cartItems: var cartItems) when cartItems.isNotEmpty => ListView.builder(
+                    itemCount: state.cartItems.length,
+                    itemBuilder: (context, index) {
+                      final CartItemModel cartItem = state.cartItems.elementAt(index);
+                      return CartItemCard(
+                        productId: cartItem.productModel.id,
+                        imageUrl: cartItem.productModel.imageUrl,
+                        name: cartItem.productModel.name,
+                        price: cartItem.productModel.price,
+                        quantity: cartItem.quantity,
+                      );
+                    },
+                  ),
+                  CartFailure(message: var message) => Center(child: Text("Error: $message")),
+                  _ => Center(child: Text("Unable to handle this state: ${state.runtimeType}")),
+                };
+              },
+            ),
+          ),
+          Divider(),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                Text("Subtotal:", style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                Spacer(),
+                BlocBuilder<CartBloc, CartState>(
+                  builder: (context, state) {
+                    double subTotal = 0.0;
+                    if (state is CartSuccess) {
+                      final List<double> prices = state.cartItems
+                          .map((cartItem) => cartItem.productModel.price)
+                          .toList();
+                      subTotal = prices.reduce((accumulator, current) => accumulator + current);
+                    }
+                    return Text("$subTotal", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600));
                   },
                 ),
-                CartFailure(message: var message) => Center(child: Text("Error: $message")),
-                _ => Center(child: Text("Unable to handle this state: ${state.runtimeType}")),
-              };
-            },
+              ],
+            ),
           ),
         ],
       ),

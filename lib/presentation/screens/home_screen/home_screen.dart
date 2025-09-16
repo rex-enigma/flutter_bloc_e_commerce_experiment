@@ -1,6 +1,7 @@
 import 'package:e_commerce_bloc_test/data/data_models/produce_model.dart';
 import 'package:e_commerce_bloc_test/presentation/blocs/products/products_bloc.dart';
 import 'package:e_commerce_bloc_test/presentation/reusable_widgets/badged_cart_icon.dart';
+import 'package:e_commerce_bloc_test/presentation/screens/home_screen/widgets/empty_search_products_view.dart';
 import 'package:e_commerce_bloc_test/presentation/screens/home_screen/widgets/product_card.dart';
 import 'package:e_commerce_bloc_test/presentation/screens/home_screen/widgets/product_sort_menu.dart';
 import 'package:e_commerce_bloc_test/utils/debouncer.dart';
@@ -68,26 +69,30 @@ class _HomeScreenState extends State<HomeScreen> {
               builder: (context, state) {
                 return switch (state) {
                   ProductsInitial() || ProductsLoadInProgress() => CircularProgressIndicator(),
-                  ProductsSuccess() => GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 8,
-                      crossAxisSpacing: 8,
+                  ProductsSuccess(visibleProducts: var visibleProducts) when visibleProducts.isEmpty =>
+                    EmptySearchProductsView(),
+                  ProductsSuccess(visibleProducts: var visibleProducts) when visibleProducts.isNotEmpty =>
+                    GridView.builder(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 8,
+                        crossAxisSpacing: 8,
+                      ),
+                      itemCount: state.visibleProducts.length,
+                      itemBuilder: (context, index) {
+                        final ProductModel product = state.visibleProducts.elementAt(index);
+                        return ProductCard(
+                          productId: product.id,
+                          imageUrl: product.imageUrl,
+                          name: product.name,
+                          price: product.price,
+                        );
+                      },
                     ),
-                    itemCount: state.visibleProducts.length,
-                    itemBuilder: (context, index) {
-                      final ProductModel product = state.visibleProducts.elementAt(index);
-                      return ProductCard(
-                        productId: product.id,
-                        imageUrl: product.imageUrl,
-                        name: product.name,
-                        price: product.price,
-                      );
-                    },
-                  ),
                   ProductsFailure(message: var message) => Center(
                     child: Text("An error has occurred when fetching products \n Error message: $message"),
                   ),
+                  _ => Center(child: Text("Unable to handle this state: ${state.runtimeType}")),
                 };
               },
             ),

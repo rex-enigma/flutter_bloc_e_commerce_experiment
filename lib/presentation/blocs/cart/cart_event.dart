@@ -11,11 +11,17 @@ final class AddProductToCart extends CartEvent {
 }
 
 final class RemoveProductFromCart extends CartEvent {
-  final int cartItemId;
-  RemoveProductFromCart({required this.cartItemId});
+  final int productId;
+  RemoveProductFromCart({required this.productId});
 }
 
 final class DecrementCartProductQuantity extends CartEvent {
-  final int cartItemId;
-  DecrementCartProductQuantity({required this.cartItemId});
+  final int productId;
+  DecrementCartProductQuantity({required this.productId});
+}
+
+// when a product in the store get updated, this event should be dispatched so that the product in the cart reflect the changes
+final class _CartProductUpdated extends CartEvent {
+  final ProductModel product;
+  _CartProductUpdated({required this.product});
 }
