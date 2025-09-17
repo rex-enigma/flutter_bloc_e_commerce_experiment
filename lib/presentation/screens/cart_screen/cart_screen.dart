@@ -13,7 +13,7 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Text("Shopping cart", style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text("Shopping Cart", style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [BadgedCartIcon()],
       ),
       body: Column(
@@ -21,29 +21,31 @@ class CartScreen extends StatelessWidget {
         children: [
           Divider(),
           Expanded(
-            child: BlocBuilder<CartBloc, CartState>(
-              builder: (context, state) {
-                return switch (state) {
-                  CartInitial() => EmptyCartView(),
-                  CartLoadInProgress() => CircularProgressIndicator(),
-                  CartSuccess(cartItems: var cartItems) when cartItems.isEmpty => EmptyCartView(),
-                  CartSuccess(cartItems: var cartItems) when cartItems.isNotEmpty => ListView.builder(
-                    itemCount: state.cartItems.length,
-                    itemBuilder: (context, index) {
-                      final CartItemModel cartItem = state.cartItems.elementAt(index);
-                      return CartItemCard(
-                        productId: cartItem.productModel.id,
-                        imageUrl: cartItem.productModel.imageUrl,
-                        name: cartItem.productModel.name,
-                        price: cartItem.productModel.price,
-                        quantity: cartItem.quantity,
-                      );
-                    },
-                  ),
-                  CartFailure(message: var message) => Center(child: Text("Error: $message")),
-                  _ => Center(child: Text("Unable to handle this state: ${state.runtimeType}")),
-                };
-              },
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: BlocBuilder<CartBloc, CartState>(
+                builder: (context, state) {
+                  return switch (state) {
+                    CartInitial() => EmptyCartView(),
+                    CartLoadInProgress() => CircularProgressIndicator(),
+                    CartSuccess() => ListView.builder(
+                      itemCount: state.cartItems.length,
+                      itemBuilder: (context, index) {
+                        final CartItemModel cartItem = state.cartItems.elementAt(index);
+                        return CartItemCard(
+                          productId: cartItem.productModel.id,
+                          imageUrl: cartItem.productModel.imageUrl,
+                          name: cartItem.productModel.name,
+                          price: cartItem.productModel.price,
+                          quantity: cartItem.quantity,
+                        );
+                      },
+                    ),
+                    CartFailure(message: var message) => Center(child: Text("Error: $message")),
+                    _ => Center(child: Text("Unable to handle this state: ${state.runtimeType}")),
+                  };
+                },
+              ),
             ),
           ),
           Divider(),
@@ -58,7 +60,7 @@ class CartScreen extends StatelessWidget {
                     double subTotal = 0.0;
                     if (state is CartSuccess) {
                       final List<double> prices = state.cartItems
-                          .map((cartItem) => cartItem.productModel.price)
+                          .map((cartItem) => cartItem.productModel.price * cartItem.quantity)
                           .toList();
                       subTotal = prices.reduce((accumulator, current) => accumulator + current);
                     }

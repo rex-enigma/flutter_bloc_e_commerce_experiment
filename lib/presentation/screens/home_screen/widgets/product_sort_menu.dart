@@ -42,7 +42,15 @@ class ProductsSortMenu extends StatelessWidget {
               },
             ),
             SizedBox(width: 8),
-            Text(selectedSortType.name),
+            Container(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey.shade300),
+                borderRadius: BorderRadius.circular(6),
+                color: Colors.grey.shade300,
+              ),
+              child: Text(selectedSortType.toStr()),
+            ),
           ],
         );
       },

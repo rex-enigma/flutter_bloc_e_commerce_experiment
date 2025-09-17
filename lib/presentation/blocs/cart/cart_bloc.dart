@@ -9,6 +9,7 @@ import 'package:e_commerce_bloc_test/domain/use_cases/update_cart_item_quantity_
 import 'package:e_commerce_bloc_test/domain/use_cases/use_case.dart';
 import 'package:e_commerce_bloc_test/domain/use_cases/watch_product_use_case.dart';
 import 'package:e_commerce_bloc_test/service_locator.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'cart_event.dart';
@@ -53,14 +54,13 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     );
 
     if (currentState is CartSuccess) {
-      // checks if our previous state's cartItems contains the same [cartItemModel] gotten from the store,
-      bool hasCartItem = currentState.cartItems.any((element) => element.id == cartItemModel.id);
+      // checks if our cartItems in the current CartSuccess state contains the same [cartItemModel] gotten from the store,
+      // if it does, it returns its index, if not, -1 is returned.
+      int cartItemIndex = currentState.cartItems.indexWhere((element) => element.id == cartItemModel.id);
 
-      if (hasCartItem) {
-        final newCartItems = [...currentState.cartItems]
-          ..removeWhere((element) => element.id == cartItemModel.id)
-          ..add(cartItemModel);
-
+      if (cartItemIndex != -1) {
+        // we replace at the same position to maintain the order
+        final newCartItems = [...currentState.cartItems]..[cartItemIndex] = cartItemModel;
         final newCartSuccessState = currentState.copyWith(cartItems: newCartItems);
         emit(newCartSuccessState);
       } else {
@@ -88,6 +88,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         emit(newCartSuccessState);
       }
     }
+    debugPrint(state.runtimeType.toString());
   }
 
   void _onDecrementCartProductQuantity(DecrementCartProductQuantity event, Emitter<CartState> emit) async {

@@ -11,7 +11,9 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Profile")),
+      appBar: AppBar(
+        title: const Text("Profile", style: TextStyle(fontWeight: FontWeight.bold)),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -29,7 +31,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const CircleAvatar(radius: 30, child: Icon(Icons.person, size: 20)),
+                        const CircleAvatar(radius: 30, child: Icon(Icons.person, size: 40)),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(

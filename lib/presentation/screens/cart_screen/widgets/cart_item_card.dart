@@ -1,5 +1,8 @@
+import 'package:collection/collection.dart';
 import 'package:e_commerce_bloc_test/data/data_models/cart_item_model.dart';
 import 'package:e_commerce_bloc_test/presentation/blocs/cart/cart_bloc.dart';
+import 'package:e_commerce_bloc_test/presentation/reusable_widgets/styled_quantity_button.dart';
+import 'package:e_commerce_bloc_test/presentation/reusable_widgets/styled_quantity_counter_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -51,39 +54,29 @@ class CartItemCard extends StatelessWidget {
                     children: [
                       BlocSelector<CartBloc, CartState, bool>(
                         selector: (state) {
-                          // we are casting state as CartSuccess to access cartItems because we sure that the state is CartSuccess instance.
-                          // We are sure because CartItemCard will only be displayed when state is CartSuccess.
-                          final CartItemModel cartItem = (state as CartSuccess).cartItems.firstWhere(
-                            (cartItem) => cartItem.productModel.id == productId,
-                          );
-                          return cartItem.quantity > 1;
+                          final bool isQuantityGreaterThanOne = false;
+
+                          if (state is CartSuccess) {
+                            final CartItemModel? cartItem = state.cartItems.firstWhereOrNull(
+                              (cartItem) => cartItem.productModel.id == productId,
+                            );
+                            // cartItem != null: means the cartItem exist in CartSuccess state so we listen to quantity changes on it
+                            return cartItem != null ? cartItem.quantity > 1 : isQuantityGreaterThanOne;
+                          }
+                          return isQuantityGreaterThanOne;
                         },
                         builder: (context, isQuantityGreaterThanOne) {
-                          return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: isQuantityGreaterThanOne ? Colors.grey.shade300 : Colors.grey.shade100,
-                              ),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: IconButton(
-                              onPressed: isQuantityGreaterThanOne
-                                  ? () {
-                                      context.read<CartBloc>().add(DecrementCartProductQuantity(productId: productId));
-                                    }
-                                  : null,
-                              icon: const Icon(Icons.remove),
-                            ),
+                          return StyledQuantityButton(
+                            onPressed: isQuantityGreaterThanOne
+                                ? () {
+                                    context.read<CartBloc>().add(DecrementCartProductQuantity(productId: productId));
+                                  }
+                                : null,
+                            icon: const Icon(Icons.remove),
                           );
                         },
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey.shade300),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
+                      StyledQuantityCounterView(
                         child: BlocBuilder<CartBloc, CartState>(
                           builder: (context, state) {
                             final CartItemModel cartItem = (state as CartSuccess).cartItems.firstWhere(
@@ -96,24 +89,17 @@ class CartItemCard extends StatelessWidget {
                           },
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey.shade300),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: IconButton(
-                          onPressed: () {
-                            // we are casting state as CartSuccess to access cartItems because we sure that the state is CartSuccess instance.
-                            // We are sure because CartItemCard will only be displayed when state is CartSuccess.
-                            final CartItemModel cartItem = (context.read<CartBloc>().state as CartSuccess).cartItems
-                                .firstWhere((cartItem) => cartItem.productModel.id == productId);
-                            context.read<CartBloc>().add(
-                              AddProductToCart(productId: cartItem.productModel.id, quantity: 1),
-                            );
-                          },
-                          icon: const Icon(Icons.add),
-                        ),
+                      StyledQuantityButton(
+                        onPressed: () {
+                          // we are casting state as CartSuccess to access cartItems because we sure that the state is CartSuccess instance.
+                          // We are sure because this CartItemCard will only be displayed when state is CartSuccess.
+                          final CartItemModel cartItem = (context.read<CartBloc>().state as CartSuccess).cartItems
+                              .firstWhere((cartItem) => cartItem.productModel.id == productId);
+                          context.read<CartBloc>().add(
+                            AddProductToCart(productId: cartItem.productModel.id, quantity: 1),
+                          );
+                        },
+                        icon: const Icon(Icons.add),
                       ),
                       const Spacer(),
                       IconButton(

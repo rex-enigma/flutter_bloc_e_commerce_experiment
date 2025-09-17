@@ -89,7 +89,7 @@ class ProductsBloc extends Bloc<ProductsEvent, ProductsState> {
       if (event.searchPattern.isNotEmpty) {
         final filteredVisibleProducts = [
           ...currentState.products,
-        ].where((productModel) => productModel.name.toLowerCase().contains(event.searchPattern)).toList();
+        ].where((productModel) => productModel.name.toLowerCase().contains(event.searchPattern.toLowerCase())).toList();
 
         final newProductsSuccess = currentState.copyWith(
           visibleProducts: filteredVisibleProducts,

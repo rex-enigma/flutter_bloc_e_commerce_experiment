@@ -10,9 +10,9 @@ class EmptyCartView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 10,
         children: [
-          Icon(Icons.shopping_cart_checkout_outlined, size: 40),
-          Text("Your cart is empty", style: TextStyle(fontWeight: FontWeight.bold)),
-          Text("Add some products to your cart to see them here.", style: TextStyle(color: Colors.grey.shade300)),
+          Icon(Icons.shopping_cart_checkout_outlined, size: 60),
+          Text("Your cart is empty", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          Text("Add some products to your cart to see them here.", style: TextStyle(color: Colors.grey.shade500)),
         ],
       ),
     );
